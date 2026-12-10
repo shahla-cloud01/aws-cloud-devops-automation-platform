@@ -1,85 +1,92 @@
 # AWS Cloud & DevOps Automation Platform
 
-\<p align="center">   \*\*End-to-End Cloud Infrastructure, CI/CD Automation & High Availability\*\* \</p>
+**End-to-End Cloud Infrastructure | Infrastructure as Code | CI/CD | High Availability**
 
 ## Project Overview
 
-This project focuses on designing and implementing an automated, secure, and highly available cloud infrastructure using Amazon Web Services (AWS).
+The AWS Cloud & DevOps Automation Platform is a hands-on cloud engineering project focused on building, automating, and managing secure and highly available infrastructure using Amazon Web Services (AWS).
 
-It demonstrates practical Cloud and DevOps engineering concepts, including Infrastructure as Code (IaC), Continuous Integration and Continuous Deployment (CI/CD), automated application deployment, cloud monitoring, and security best practices.
+The project demonstrates practical implementation of Infrastructure as Code (IaC), Continuous Integration and Continuous Deployment (CI/CD), automated application deployment, cloud monitoring, and security best practices.
 
 ## Project Objectives
 
-- Provision AWS infrastructure using AWS CloudFormation.
-- Build automated CI/CD workflows integrated with GitHub.
-- Deploy a web application on Amazon EC2.
+- Automate AWS infrastructure provisioning using AWS CloudFormation.
+- Integrate GitHub with AWS CI/CD services.
+- Build and deploy a web application on Amazon EC2.
 - Configure Application Load Balancing and Auto Scaling.
 - Integrate Amazon RDS for database management.
-- Implement centralized monitoring, logging, and notifications.
-- Apply AWS IAM and network security best practices.
-- Practice cost-aware cloud resource management.
+- Implement monitoring, logging, and automated notifications.
+- Apply IAM, network security, and access control best practices.
+- Implement cost-aware cloud resource management.
 
 ## AWS Services & Technologies
 
-| Service                   | Purpose                   |
-| ------------------------- | ------------------------- |
-| Amazon VPC                | Network isolation         |
-| Amazon EC2                | Application hosting       |
-| Application Load Balancer | Traffic distribution      |
-| Auto Scaling              | Instance scaling          |
-| Amazon RDS                | Database management       |
-| Amazon S3                 | Artifact and file storage |
-| AWS CloudFormation        | Infrastructure as Code    |
-| AWS CodePipeline          | CI/CD orchestration       |
-| AWS CodeBuild             | Build and testing         |
-| AWS CodeDeploy            | Application deployment    |
-| Amazon CloudWatch         | Monitoring and logs       |
-| Amazon SNS                | Notifications             |
-| AWS CloudTrail            | Activity auditing         |
-| AWS Lambda                | Serverless automation     |
-| Amazon EventBridge        | Scheduled automation      |
-| AWS IAM                   | Access management         |
+| AWS Service | Purpose |
+|---|---|
+| Amazon VPC | Network isolation |
+| Amazon EC2 | Application hosting |
+| Application Load Balancer | Traffic distribution |
+| Auto Scaling | Automatic instance scaling |
+| Amazon RDS | Relational database management |
+| Amazon S3 | Artifact and file storage |
+| AWS CloudFormation | Infrastructure as Code |
+| AWS CodePipeline | CI/CD orchestration |
+| AWS CodeBuild | Application build and testing |
+| AWS CodeDeploy | Automated application deployment |
+| Amazon CloudWatch | Monitoring and logging |
+| Amazon SNS | Notifications and alerts |
+| AWS CloudTrail | Activity auditing |
+| AWS Lambda | Serverless automation |
+| Amazon EventBridge | Event-driven and scheduled automation |
+| AWS IAM | Identity and access management |
 
-## Architecture
+## Proposed Architecture
 
-The proposed architecture includes:
+The platform is designed around the following components:
 
-- GitHub as the source code repository.
+- GitHub for source code management.
 - AWS CloudFormation for infrastructure provisioning.
-- AWS CI/CD services for automated deployment.
-- EC2 instances behind an Application Load Balancer.
+- AWS CI/CD services for automated build and deployment.
+- Amazon EC2 instances for application hosting.
+- Application Load Balancer for incoming traffic distribution.
 - Auto Scaling across multiple Availability Zones.
 - Amazon RDS for database connectivity.
-- CloudWatch, CloudTrail, and SNS for monitoring and security.
+- Amazon CloudWatch, CloudTrail, and SNS for monitoring and auditing.
 
-## DevOps Workflow
+## CI/CD Workflow
 
-GitHub → CodePipeline → CodeBuild → Amazon S3 → CodeDeploy → Amazon EC2
+GitHub → AWS CodePipeline → AWS CodeBuild → Amazon S3 → AWS CodeDeploy → Amazon EC2
 
 ## Security & Best Practices
 
 - IAM-based access control.
-- Network isolation using VPC and security groups.
+- VPC-based network isolation.
+- Security Groups for controlled network traffic.
 - Private database connectivity.
-- Secure storage practices.
-- Monitoring and audit logging.
-- Cost-conscious resource management.
+- Secure storage and access management.
+- Centralized monitoring and audit logging.
+- Cost-conscious infrastructure management.
 
-## Project Status
+## Project Information
 
-**Status:** In Progress
+| Item | Details |
+|---|---|
+| Project | AWS Cloud & DevOps Automation Platform |
+| Cloud Provider | Amazon Web Services |
+| AWS Region | Asia Pacific (Mumbai) – ap-south-1 |
+| Infrastructure as Code | AWS CloudFormation |
+| Source Code Management | GitHub |
+| Project Status | In Progress |
 
-**AWS Region:** Asia Pacific (Mumbai) – ap-south-1
+## Expected Learning Outcomes
 
-## Learning Outcomes
-
-- AWS infrastructure management.
-- Infrastructure as Code.
-- CI/CD pipeline implementation.
+- AWS cloud infrastructure management.
+- Infrastructure as Code implementation.
+- CI/CD pipeline configuration.
+- Application deployment automation.
 - High Availability and Auto Scaling.
-- Cloud security and monitoring.
-- DevOps automation practices.
+- Cloud security, monitoring, and troubleshooting.
 
 ---
 
-**Developed as a hands-on Cloud & DevOps engineering portfolio project.**
+**A practical portfolio project demonstrating Cloud & DevOps engineering skills through AWS.**
