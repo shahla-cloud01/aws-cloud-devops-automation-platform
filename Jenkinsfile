@@ -1,4 +1,3 @@
-```groovy
 pipeline {
     agent any
 
@@ -97,4 +96,3 @@ ${env.AWS_CLI} ssm get-command-invocation --command-id ${commandId} --instance-i
         }
     }
 }
-```
