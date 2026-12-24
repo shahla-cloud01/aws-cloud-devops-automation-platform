@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudOps | AWS Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b12;color:#e7eaf2;font-family:Arial,sans-serif}
+.sidebar{position:fixed;left:0;top:0;width:235px;height:100vh;background:#10121c;border-right:1px solid #25283a;padding:25px 15px;overflow-y:auto}
+.logo{font-size:25px;font-weight:bold;color:#38bdf8;padding:5px 12px 30px}
+.menu-title{font-size:11px;color:#70778d;margin:22px 12px 9px;letter-spacing:1.5px}
+.nav a{display:block;color:#aeb5c7;text-decoration:none;padding:12px;border-radius:8px;margin:3px 0;font-size:14px}
+.nav a:hover,.nav a.active{background:#24243a;color:#fff}
+.main{margin-left:235px;padding:25px 30px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
+.topbar h2{font-size:23px;margin:0}
+.topright{color:#9ba4b8;font-size:13px}
+.status{background:#12352b;color:#4ade80;padding:8px 13px;border-radius:20px;font-size:12px}
+.welcome{background:linear-gradient(110deg,#171c35,#102c48);border:1px solid #263b5b;border-radius:13px;padding:25px;margin-bottom:24px}
+.welcome h1{font-size:27px;margin:0 0 10px}
+.welcome p{color:#aab6ca;line-height:1.6;margin:0}
+.section-title{font-size:17px;margin:28px 0 15px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.card{background:#141722;border:1px solid #272b3c;border-radius:12px;padding:20px;min-height:125px}
+.card small{color:#929bb0;font-size:13px}
+.metric{font-size:28px;font-weight:bold;margin:15px 0 7px}
+.note{font-size:12px;color:#929bb0;line-height:1.6}
+.blue{color:#38bdf8}.green{color:#4ade80}.orange{color:#fbbf24}.purple{color:#c4a5ff}
+.panel{background:#141722;border:1px solid #272b3c;border-radius:12px;padding:20px;margin-bottom:18px}
+.panel h3{font-size:16px;margin:0 0 18px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #292d3d}
+th{color:#8e98ad;font-weight:normal}
+td{color:#d7dbea}
+.pill{padding:5px 9px;border-radius:20px;font-size:11px;background:#12352b;color:#4ade80}
+.planned{background:#3a2d18;color:#fbbf24}
+.resource{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #292d3d;font-size:13px}
+.resource:last-child{border:0}
+.architecture{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;padding:15px}
+.architecture span{background:#20283a;border:1px solid #344761;padding:14px;border-radius:9px;font-size:13px}
+.arrow{color:#38bdf8;font-size:20px}
+.footer{text-align:center;color:#687187;font-size:12px;padding:25px}
+.menu-btn{display:none;background:#20283a;color:white;border:0;padding:10px;border-radius:7px}
+section{scroll-margin-top:20px}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+.sidebar{display:none;z-index:5;width:235px}
+.sidebar.open{display:block}
+.main{margin-left:0;padding:18px}
+.menu-btn{display:block}
+.topbar h2{font-size:18px}
+.cards{grid-template-columns:1fr 1fr}
+.metric{font-size:23px}
+table{min-width:550px}
+.table-wrap{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+<div class="logo">☁ CloudOps</div>
+<div class="menu-title">MAIN MENU</div>
+<nav class="nav">
+<a href="#overview" class="active">▦ &nbsp; Overview</a>
+<a href="#infrastructure">▣ &nbsp; Infrastructure</a>
+<a href="#ec2">◈ &nbsp; EC2 Instances</a>
+<a href="#networking">⌘ &nbsp; VPC & Networking</a>
+<a href="#storage">▤ &nbsp; Storage</a>
+<a href="#database">▣ &nbsp; Databases</a>
+<div class="menu-title">DEVOPS & OPERATIONS</div>
+<a href="#cicd">⇄ &nbsp; CI/CD Pipeline</a>
+<a href="#monitoring">◉ &nbsp; Monitoring</a>
+<a href="#security">♢ &nbsp; Security</a>
+<div class="menu-title">PROJECT</div>
+<a href="#architecture">⌘ &nbsp; Architecture</a>
+<a href="#documentation">▧ &nbsp; Documentation</a>
+</nav>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div style="display:flex;align-items:center;gap:13px">
+<button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+<h2>Dashboard Overview</h2>
+</div>
+<div class="topright">AWS Cloud Project &nbsp; <span class="status">● Portfolio Mode</span></div>
+</header>
+
+<section id="overview">
+<div class="welcome">
+<div class="blue" style="font-size:11px;letter-spacing:2px;margin-bottom:13px">AWS CLOUD & DEVOPS AUTOMATION PLATFORM</div>
+<h1>Welcome to CloudOps</h1>
+<p>Monitor and explore the cloud infrastructure, deployment architecture and DevOps automation components of this AWS portfolio project.</p>
+</div>
+
+<div class="section-title">Resource Overview</div>
+<div class="cards">
+<div class="card"><small>EC2 Instances</small><div class="metric blue">1</div><div class="note">Running web server</div></div>
+<div class="card"><small>VPC Network</small><div class="metric purple">1</div><div class="note">Custom VPC created</div></div>
+<div class="card"><small>Subnets</small><div class="metric orange">4</div><div class="note">2 public · 2 private</div></div>
+<div class="card"><small>Web Server</small><div class="metric green">Online</div><div class="note">Apache · HTTP</div></div>
+</div>
+</section>
+
+<section id="infrastructure">
+<div class="section-title">Infrastructure Status</div>
+<div class="panel">
+<h3>Implemented AWS Resources</h3>
+<div class="resource"><span>Amazon VPC</span><span class="pill">Created</span></div>
+<div class="resource"><span>Public & Private Subnets</span><span class="pill">Created</span></div>
+<div class="resource"><span>Internet Gateway & Route Tables</span><span class="pill">Created</span></div>
+<div class="resource"><span>Security Groups</span><span class="pill">Created</span></div>
+<div class="resource"><span>Application Load Balancer</span><span class="pill">Active</span></div>
+<div class="resource"><span>Target Group</span><span class="pill">Healthy</span></div>
+<div class="resource"><span>Auto Scaling Group</span><span class="pill">Configured</span></div>
+<div class="resource"><span>Amazon EC2 + Apache Web Server</span><span class="pill">Running</span></div>
+</div>
+</section>
+
+<section id="ec2">
+<div class="section-title">Compute – EC2 Instances</div>
+<div class="panel">
+<h3>Web Server Instance</h3>
+<div class="table-wrap"><table>
+<tr><th>Instance Name</th><th>Instance Type</th><th>Region</th><th>Operating System</th><th>Status</th></tr>
+<tr><td>CloudOps web server</td><td>t3.micro</td><td>ap-south-1</td><td>Amazon Linux 2023</td><td><span class="pill">Running</span></td></tr>
+</table></div>
+<p class="note">Apache HTTP Server hosts the project dashboard. The EC2 instance is registered with the web target group.</p>
+</div>
+</section>
+
+<section id="networking">
+<div class="section-title">VPC & Networking</div>
+<div class="panel">
+<h3>Network Configuration</h3>
+<div class="resource"><span>VPC Name</span><b>prod-cloud-platform-vpc</b></div>
+<div class="resource"><span>VPC CIDR</span><b>10.20.0.0/16</b></div>
+<div class="resource"><span>Public Subnets</span><b>2</b></div>
+<div class="resource"><span>Private Subnets</span><b>2</b></div>
+<div class="resource"><span>Internet Gateway</span><span class="pill">Attached</span></div>
+<div class="resource"><span>NAT Gateway</span><span class="note">Not configured</span></div>
+<div class="resource"><span>Load Balancer</span><span class="pill">Active</span></div>
+<p class="note">The internet-facing Application Load Balancer receives HTTP traffic and forwards requests to the healthy EC2 target through the target group.</p>
+</div>
+</section>
+
+<section id="storage">
+<div class="section-title">Storage – Amazon S3</div>
+<div class="panel">
+<h3>Object Storage</h3>
+<p class="note">Amazon S3 bucket cloudops-project-storage-2026 is created. It contains project-documentation/ with README.md. CloudFormation stack cloudops-storage-stack is CREATE_COMPLETE and provisions a separate documentation bucket.</p>
+<span class="pill">Created</span>
+</div>
+</section>
+
+<section id="database">
+<div class="section-title">Database – Amazon RDS</div>
+<div class="panel">
+<h3>Database Services</h3>
+<p class="note">Amazon RDS MySQL database cloudops-mysql-db is deployed in ap-south-1b with db.t4g.micro instance type. AWS status: Available. Database connectivity from the application has not yet been verified.</p>
+<span class="pill">Available</span>
+</div>
+</section>
+
+<section id="cicd">
+<div class="section-title">CI/CD Pipeline</div>
+<div class="panel">
+<h3>Deployment Automation</h3>
+<div class="architecture">
+<span>GitHub</span><b class="arrow">→</b><span>CodeBuild</span><b class="arrow">→</b><span>CodePipeline</span><b class="arrow">→</b><span>Deployment</span>
+</div>
+<p class="note">GitHub source and CodeBuild stages succeeded. The CodePipeline Deploy stage is currently blocked by an AWS account subscription requirement. Full automated deployment is not yet completed.</p>
+<span class="pill planned">Partially Working</span>
+</div>
+</section>
+
+<section id="monitoring">
+<div class="section-title">Monitoring & Alerts</div>
+<div class="panel">
+<h3>Operations Monitoring</h3>
+<div class="resource"><span>CloudWatch EC2 CPU Alarm</span><span class="pill">Configured</span></div>
+<div class="resource"><span>CPU Alarm Threshold</span><b>Above 70% · 5 minutes</b></div>
+<div class="resource"><span>Current Alarm State</span><span class="pill">OK</span></div>
+<div class="resource"><span>SNS Topic: cloudops-alerts</span><span class="pill">Configured</span></div>
+<div class="resource"><span>Email Subscription</span><span class="pill">Confirmed</span></div>
+<div class="resource"><span>CloudTrail Event History</span><span class="pill">Checked</span></div>
+<div class="resource"><span>Lambda Automation Function</span><span class="pill">Tested</span></div>
+<div class="resource"><span>EventBridge Schedule Rule</span><span class="pill planned">Disabled</span></div>
+</div>
+</section>
+
+<section id="security">
+<div class="section-title">Security Overview</div>
+<div class="panel">
+<h3>Security Configuration</h3>
+<div class="resource"><span>IAM & EC2 Instance Role</span><span class="pill">Configured</span></div>
+<div class="resource"><span>Security Groups</span><span class="pill">Configured</span></div>
+<div class="resource"><span>Session Manager Access</span><span class="pill planned">Not connected</span></div>
+<div class="resource"><span>HTTPS</span><span class="pill planned">Not configured</span></div>
+<div class="resource"><span>RDS Public Access</span><span class="pill">Disabled</span></div>
+<p class="note">Security groups restrict communication between the web, application and database tiers. The RDS database is not publicly accessible.</p>
+</div>
+</section>
+
+<section id="architecture">
+<div class="section-title">Project Architecture</div>
+<div class="panel">
+<h3>Current Web Hosting Architecture</h3>
+<div class="architecture">
+<span>Internet</span><b class="arrow">→</b><span>Application Load Balancer</span><b class="arrow">→</b><span>Target Group</span><b class="arrow">→</b><span>EC2</span><b class="arrow">→</b><span>Apache Website</span>
+</div>
+<p class="note">The internet-facing ALB is deployed across public subnets. It forwards HTTP requests to the healthy EC2 web server registered in the target group. The resources are hosted inside the custom VPC.</p>
+</div>
+</section>
+
+<section id="documentation">
+<div class="section-title">Project Documentation</div>
+<div class="panel">
+<h3>CloudOps Portfolio</h3>
+<p class="note">Project source code, implementation notes and screenshots are maintained in the GitHub project repository.</p>
+<a href="https://github.com/shahla-cloud01/aws-cloud-devops-automation-platform" target="_blank" style="color:#38bdf8;text-decoration:none">View GitHub Repository ↗</a>
+</div>
+</section>
+
+<div class="footer">CloudOps · AWS Cloud & DevOps Automation Platform · Portfolio Project</div>
+</main>
+
+<script>
+const links=document.querySelectorAll('.nav a');
+links.forEach(link=>{
+ link.addEventListener('click',()=>{
+  links.forEach(item=>item.classList.remove('active'));
+  link.classList.add('active');
+  document.getElementById('sidebar').classList.remove('open');
+ });
+});
+</script>
+</body>
+</html>
