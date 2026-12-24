@@ -1,7 +1,14 @@
+
 pipeline {
     agent any
 
+    environment {
+        AWS_DEFAULT_REGION = 'ap-south-1'
+        EC2_INSTANCE_ID = 'i-0a6257b2815890879'
+    }
+
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
@@ -14,11 +21,71 @@ pipeline {
             }
         }
 
-        stage('Deployment Preparation') {
+        stage('Deploy to AWS EC2') {
             steps {
-                echo 'Dashboard is ready for AWS deployment.'
-                echo 'AWS Systems Manager connection will be used.'
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'aws-jenkins-credentials',
+                        usernameVariable: 'AWS_ACCESS_KEY_ID',
+                        passwordVariable: 'AWS_SECRET_ACCESS_KEY'
+                    )
+                ]) {
+                    script {
+
+                        writeFile file: 'ssm-request.json', text: """
+{
+  "DocumentName": "AWS-RunShellScript",
+  "InstanceIds": ["i-0a6257b2815890879"],
+  "Parameters": {
+    "commands": [
+      "set -e; curl -fL https://raw.githubusercontent.com/shahla-cloud01/aws-cloud-devops-automation-platform/main/dashboard-updated.html -o /tmp/dashboard-updated.html && test -s /tmp/dashboard-updated.html && install -o root -g root -m 644 /tmp/dashboard-updated.html /var/www/html/dashboard.html && systemctl reload httpd && test -s /var/www/html/dashboard.html && echo Dashboard deployment completed"
+    ]
+  }
+}
+"""
+
+                        def commandId = bat(
+                            returnStdout: true,
+                            script: '@echo off\r\naws ssm send-command --cli-input-json file://ssm-request.json --region ap-south-1 --query "Command.CommandId" --output text'
+                        ).trim()
+
+                        echo "SSM Command ID: ${commandId}"
+
+                        def status = 'Pending'
+
+                        for (int i = 0; i < 60; i++) {
+                            sleep(time: 5, unit: 'SECONDS')
+
+                            status = bat(
+                                returnStdout: true,
+                                script: "@echo off\r\naws ssm get-command-invocation --command-id ${commandId} --instance-id ${env.EC2_INSTANCE_ID} --region ap-south-1 --query Status --output text"
+                            ).trim()
+
+                            echo "Deployment status: ${status}"
+
+                            if (status == 'Success') {
+                                break
+                            }
+
+                            if (['Failed', 'Cancelled', 'TimedOut'].contains(status)) {
+                                error("EC2 deployment failed: ${status}")
+                            }
+                        }
+
+                        if (status != 'Success') {
+                            error("Deployment timed out. Last status: ${status}")
+                        }
+
+                        echo 'AWS EC2 deployment successful!'
+                    }
+                }
             }
+        }
+    }
+
+    post {
+        always {
+            bat 'if exist ssm-request.json del /q ssm-request.json'
         }
     }
 }
