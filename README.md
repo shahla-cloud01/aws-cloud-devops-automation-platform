@@ -2,16 +2,18 @@
 
 <div align="center">
 
-![AWS](https://img.shields.io/badge/AMAZON_WEB_SERVICES-232F3E?style=for-the-badge&logo=amazonaws&logoColor=FF9900)
-![Cloud](https://img.shields.io/badge/CLOUD_ENGINEERING-2563EB?style=for-the-badge)
-![DevOps](https://img.shields.io/badge/DEVOPS_AUTOMATION-6D28D9?style=for-the-badge)
-![Python](https://img.shields.io/badge/PYTHON_3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+# PINK CRYSTAL EDITION
+
+![AWS](https://img.shields.io/badge/AMAZON_WEB_SERVICES-DB2777?style=for-the-badge&logo=amazonaws&logoColor=white)
+![Cloud](https://img.shields.io/badge/CLOUD_ENGINEERING-EC4899?style=for-the-badge)
+![DevOps](https://img.shields.io/badge/DEVOPS_AUTOMATION-A855F7?style=for-the-badge)
+![Python](https://img.shields.io/badge/PYTHON_3.12-BE185D?style=for-the-badge&logo=python&logoColor=white)
 
 ### An End-to-End Cloud Infrastructure & DevOps Automation Project
 
-**Design. Deploy. Automate. Monitor.**
+**DESIGN · DEPLOY · AUTOMATE · MONITOR**
 
-[Project Overview](#project-overview) · [Architecture](#architecture) · [Technologies](#technology-stack) · [Implementation](#implementation) · [Project Status](#project-status)
+[Project Overview](#project-overview) · [Architecture](#architecture) · [Technology Stack](#technology-stack) · [Implementation](#implementation) · [Project Status](#project-status)
 
 </div>
 
@@ -23,7 +25,7 @@ The **AWS Cloud & DevOps Automation Platform** is a hands-on cloud engineering p
 
 The platform combines AWS services with Linux, Jenkins, GitHub, Python, Boto3, and AWS Systems Manager to demonstrate real-world Cloud and DevOps workflows.
 
-### Core Capabilities
+### CORE CAPABILITIES
 
 | CLOUD INFRASTRUCTURE | CI/CD AUTOMATION |
 |---|---|
@@ -45,18 +47,18 @@ The platform combines AWS services with Linux, Jenkins, GitHub, Python, Boto3, a
 
 <div align="center">
 
-![AWS](https://img.shields.io/badge/AWS-FF9900?style=flat-square&logo=amazonaws&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Apache](https://img.shields.io/badge/Apache-D22128?style=flat-square&logo=apache&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![CloudFormation](https://img.shields.io/badge/CloudFormation-FF4F8B?style=flat-square&logo=amazonaws&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-EC4899?style=flat-square&logo=amazonaws&logoColor=white)
+![Linux](https://img.shields.io/badge/LINUX-D9468C?style=flat-square&logo=linux&logoColor=white)
+![Apache](https://img.shields.io/badge/APACHE-DB2777?style=flat-square&logo=apache&logoColor=white)
+![Python](https://img.shields.io/badge/PYTHON-A855F7?style=flat-square&logo=python&logoColor=white)
+![Jenkins](https://img.shields.io/badge/JENKINS-EC4899?style=flat-square&logo=jenkins&logoColor=white)
+![GitHub](https://img.shields.io/badge/GITHUB-831843?style=flat-square&logo=github&logoColor=white)
+![MySQL](https://img.shields.io/badge/MYSQL-BE185D?style=flat-square&logo=mysql&logoColor=white)
+![CloudFormation](https://img.shields.io/badge/CLOUDFORMATION-C026D3?style=flat-square&logo=amazonaws&logoColor=white)
 
 </div>
 
-| Category | Technologies |
+| CATEGORY | TECHNOLOGIES |
 |---|---|
 | Cloud Platform | Amazon Web Services |
 | Networking | VPC, Subnets, Internet Gateway, Route Tables |
@@ -83,7 +85,7 @@ The platform combines AWS services with Linux, Jenkins, GitHub, Python, Boto3, a
 
 The infrastructure uses a custom VPC with public and private subnet separation.
 
-### Architecture Workflow
+### ARCHITECTURE WORKFLOW
 
 ```mermaid
 flowchart TD
@@ -109,9 +111,9 @@ flowchart TD
     R[AWS CloudFormation] --> S[Amazon S3]
 ```
 
-### Network Infrastructure
+### NETWORK INFRASTRUCTURE
 
-| Resource | Configuration |
+| RESOURCE | CONFIGURATION |
 |---|---|
 | VPC | `prod-cloud-platform-vpc` |
 | CIDR | `10.20.0.0/16` |
@@ -128,7 +130,7 @@ flowchart TD
 
 ### 01 — CLOUD NETWORKING
 
-<badge>NETWORKING</badge>
+![Networking](https://img.shields.io/badge/NETWORKING-EC4899?style=flat-square)
 
 - Created a custom AWS VPC.
 - Configured two public and two private subnets.
@@ -137,7 +139,7 @@ flowchart TD
 
 ### 02 — COMPUTE & WEB HOSTING
 
-<badge color="success">IMPLEMENTED</badge>
+![Implemented](https://img.shields.io/badge/IMPLEMENTED-DB2777?style=flat-square)
 
 - Launched Amazon EC2 instance.
 - Configured Amazon Linux 2023.
@@ -147,7 +149,7 @@ flowchart TD
 
 ### 03 — LOAD BALANCING & SCALING
 
-<badge color="success">VERIFIED</badge>
+![Verified](https://img.shields.io/badge/VERIFIED-A855F7?style=flat-square)
 
 - Created Application Load Balancer.
 - Configured Target Group.
@@ -156,7 +158,7 @@ flowchart TD
 
 ### 04 — DATABASE INTEGRATION
 
-<badge color="success">TESTED</badge>
+![Tested](https://img.shields.io/badge/TESTED-EC4899?style=flat-square)
 
 - Created Amazon RDS MySQL database.
 - Configured database security group.
@@ -167,7 +169,7 @@ flowchart TD
 
 ### 05 — STORAGE & CLOUDFORMATION
 
-<badge color="success">IMPLEMENTED</badge>
+![Implemented](https://img.shields.io/badge/IMPLEMENTED-BE185D?style=flat-square)
 
 - Created S3 bucket `cloudops-project-storage-2026`.
 - Created project documentation folder.
@@ -176,7 +178,7 @@ flowchart TD
 
 ### 06 — CI/CD & DEPLOYMENT
 
-<badge color="success">JENKINS DEPLOYMENT SUCCESS</badge>
+![Jenkins Success](https://img.shields.io/badge/JENKINS_DEPLOYMENT-SUCCESS-DB2777?style=flat-square&logo=jenkins&logoColor=white)
 
 **Jenkins Workflow**
 
@@ -198,25 +200,28 @@ flowchart TD
 
 ### 07 — MONITORING & ALERTING
 
-<badge color="success">CONFIGURED</badge>
+![Configured](https://img.shields.io/badge/CONFIGURED-EC4899?style=flat-square)
 
 **Amazon CloudWatch**
+
 - EC2 CPU utilization alarm configured.
 - Threshold: Above 70%.
 - Evaluation period: 5 minutes.
 - Latest observed state: OK.
 
 **Amazon SNS**
+
 - Created `cloudops-alerts` topic.
 - Confirmed email subscription.
 - Configured alarm notifications.
 
 **AWS CloudTrail**
+
 - Reviewed Event History for AWS account activity.
 
 ### 08 — AUTOMATED EC2 MONITORING
 
-<badge color="success">AUTOMATION VERIFIED</badge>
+![Automation Verified](https://img.shields.io/badge/AUTOMATION_VERIFIED-A855F7?style=flat-square)
 
 Implemented scheduled EC2 monitoring using AWS Lambda and Amazon EventBridge.
 
@@ -238,7 +243,7 @@ Implemented scheduled EC2 monitoring using AWS Lambda and Amazon EventBridge.
 - Status: Enabled.
 - Automatically triggers the Lambda function.
 
-**Verified Output**
+**VERIFIED OUTPUT**
 
 ```json
 {
@@ -269,7 +274,7 @@ The automation performs read-only instance monitoring and does not stop or resta
 
 ## PROJECT STATUS
 
-| AWS Component | Status |
+| AWS COMPONENT | STATUS |
 |---|---|
 | VPC & Networking | Implemented |
 | Public & Private Subnets | Implemented |
@@ -361,9 +366,9 @@ This project provides hands-on experience with AWS cloud services, Linux adminis
 
 ### CLOUD ENGINEERING | DEVOPS | AUTOMATION
 
-![AWS](https://img.shields.io/badge/BUILT_WITH-AWS-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
-![DevOps](https://img.shields.io/badge/FOCUS-DEVOPS-6D28D9?style=for-the-badge)
-![Automation](https://img.shields.io/badge/FOCUS-AUTOMATION-0891B2?style=for-the-badge)
+![AWS](https://img.shields.io/badge/BUILT_WITH-AWS-DB2777?style=for-the-badge&logo=amazonaws&logoColor=white)
+![DevOps](https://img.shields.io/badge/FOCUS-DEVOPS-A855F7?style=for-the-badge)
+![Automation](https://img.shields.io/badge/FOCUS-AUTOMATION-EC4899?style=for-the-badge)
 
 **Repository:** [aws-cloud-devops-automation-platform](https://github.com/shahla-cloud01/aws-cloud-devops-automation-platform)
 
