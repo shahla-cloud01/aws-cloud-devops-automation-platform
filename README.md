@@ -15,7 +15,6 @@
 [![EC2](https://img.shields.io/badge/EC2-Running-success?style=flat-square&logo=amazonec2)](https://aws.amazon.com/ec2/)
 [![ALB](https://img.shields.io/badge/ALB-Active-success?style=flat-square)](https://aws.amazon.com/elasticloadbalancing/)
 [![RDS](https://img.shields.io/badge/RDS-Available-success?style=flat-square&logo=amazonrds)](https://aws.amazon.com/rds/)
-[![Jenkins](https://img.shields.io/badge/Jenkins%20Deployment-Success-brightgreen?style=flat-square&logo=jenkins)](https://www.jenkins.io/)
 [![CodeBuild](https://img.shields.io/badge/CodeBuild-Success-success?style=flat-square)](https://aws.amazon.com/codebuild/)
 
 </div>
@@ -55,20 +54,20 @@ The project also uses AWS CodePipeline and CodeBuild for source integration and 
 
 | AWS Resource | Implementation Status |
 |---|---|
-| Amazon VPC | <img src="https://img.shields.io/badge/Created-success" /> |
-| Public Subnets | <img src="https://img.shields.io/badge/2%20Created-success" /> |
-| Private Subnets | <img src="https://img.shields.io/badge/2%20Created-success" /> |
-| Internet Gateway | <img src="https://img.shields.io/badge/Attached-success" /> |
-| Route Tables | <img src="https://img.shields.io/badge/Configured-success" /> |
-| Security Groups | <img src="https://img.shields.io/badge/Configured-success" /> |
-| Amazon EC2 | <img src="https://img.shields.io/badge/Running-success" /> |
-| Apache Web Server | <img src="https://img.shields.io/badge/Running-success" /> |
-| Application Load Balancer | <img src="https://img.shields.io/badge/Active-success" /> |
-| Target Group | <img src="https://img.shields.io/badge/Healthy-success" /> |
-| Auto Scaling Group | <img src="https://img.shields.io/badge/Configured-success" /> |
-| Amazon S3 | <img src="https://img.shields.io/badge/Created-success" /> |
-| AWS CloudFormation | <img src="https://img.shields.io/badge/CREATE_COMPLETE-success" /> |
-| Amazon RDS MySQL | <img src="https://img.shields.io/badge/Available-success" /> |
+| Amazon VPC | ![Created](https://img.shields.io/badge/Created-success) |
+| Public Subnets | ![2 Created](https://img.shields.io/badge/2%20Created-success) |
+| Private Subnets | ![2 Created](https://img.shields.io/badge/2%20Created-success) |
+| Internet Gateway | ![Attached](https://img.shields.io/badge/Attached-success) |
+| Route Tables | ![Configured](https://img.shields.io/badge/Configured-success) |
+| Security Groups | ![Configured](https://img.shields.io/badge/Configured-success) |
+| Amazon EC2 | ![Running](https://img.shields.io/badge/Running-success) |
+| Apache Web Server | ![Running](https://img.shields.io/badge/Running-success) |
+| Application Load Balancer | ![Active](https://img.shields.io/badge/Active-success) |
+| Target Group | ![Healthy](https://img.shields.io/badge/Healthy-success) |
+| Auto Scaling Group | ![Configured](https://img.shields.io/badge/Configured-success) |
+| Amazon S3 | ![Created](https://img.shields.io/badge/Created-success) |
+| AWS CloudFormation | ![CREATE_COMPLETE](https://img.shields.io/badge/CREATE__COMPLETE-success) |
+| Amazon RDS MySQL | ![Available](https://img.shields.io/badge/Available-success) |
 
 ### Infrastructure Details
 
@@ -108,7 +107,7 @@ The Application Load Balancer distributes incoming HTTP traffic to the registere
 
 **GitHub → Jenkins → AWS CLI → AWS Systems Manager → EC2 → Apache**
 
-![Jenkins](https://img.shields.io/badge/Jenkins-Automated%20Deployment-D24939?style=for-the-badge&logo=jenkins&logoColor=white)
+![Jenkins Deployment](https://img.shields.io/badge/Jenkins-Automated%20Deployment-D24939?style=for-the-badge&logo=jenkins&logoColor=white)
 
 </div>
 
@@ -128,14 +127,13 @@ The dashboard is deployed to the Apache web server running on the EC2 instance.
 - Source stage completed successfully.
 - Build stage completed successfully.
 - Deploy stage is not configured yet.
-
-Jenkins deployment to EC2 has been completed successfully through AWS Systems Manager.
+- Jenkins deployment to EC2 completed successfully through AWS Systems Manager.
 
 ## STORAGE AND DATABASE
 
 ### Amazon S3
 
-- S3 bucket created: `cloudops-project-storage-2026`
+- S3 bucket: `cloudops-project-storage-2026`
 - Project documentation folder created.
 - README documentation uploaded successfully.
 
@@ -195,7 +193,6 @@ flowchart TD
             C
             D
         end
-
         subgraph Private["Private Subnets"]
             F[Amazon RDS MySQL]
         end
@@ -210,9 +207,8 @@ flowchart TD
     K --> L[AWS CodeBuild]
 
     M[Amazon CloudWatch] --> N[Amazon SNS]
-    O[AWS Lambda]
     P[Amazon EventBridge - Disabled]
-    P -.-> O
+    P -.-> O[AWS Lambda]
 ```
 
 The infrastructure is deployed inside a custom VPC with public and private subnets.
