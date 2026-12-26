@@ -1,215 +1,244 @@
-# AWS Cloud & DevOps Automation Platform
+# AWS CLOUD & DEVOPS AUTOMATION PLATFORM
 
-**An End-to-End AWS Cloud Infrastructure, CI/CD and Automation Project**
+<div align="center">
 
-![AWS](https://img.shields.io/badge/Cloud-AWS-orange)
-![Linux](https://img.shields.io/badge/OS-Amazon%20Linux%202023-blue)
-![Python](https://img.shields.io/badge/Automation-Python%203.12-yellow)
-![Jenkins](https://img.shields.io/badge/CI%2FCD-Jenkins-red)
-![Status](https://img.shields.io/badge/Project-Implemented-success)
+![AWS](https://img.shields.io/badge/AMAZON_WEB_SERVICES-232F3E?style=for-the-badge&logo=amazonaws&logoColor=FF9900)
+![Cloud](https://img.shields.io/badge/CLOUD_ENGINEERING-2563EB?style=for-the-badge)
+![DevOps](https://img.shields.io/badge/DEVOPS_AUTOMATION-6D28D9?style=for-the-badge)
+![Python](https://img.shields.io/badge/PYTHON_3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+
+### An End-to-End Cloud Infrastructure & DevOps Automation Project
+
+**Design. Deploy. Automate. Monitor.**
+
+[Project Overview](#project-overview) · [Architecture](#architecture) · [Technologies](#technology-stack) · [Implementation](#implementation) · [Project Status](#project-status)
+
+</div>
 
 ---
 
-## 1. Project Overview
+## PROJECT OVERVIEW
 
-The AWS Cloud & DevOps Automation Platform is a hands-on cloud engineering project built using Amazon Web Services.
+The **AWS Cloud & DevOps Automation Platform** is a hands-on cloud engineering project designed to demonstrate practical AWS infrastructure implementation, CI/CD deployment, database integration, automated monitoring, and cloud operations.
 
-The project demonstrates the implementation of cloud networking, compute infrastructure, web hosting, load balancing, database integration, CI/CD automation, monitoring, and scheduled server-status checks.
+The platform combines AWS services with Linux, Jenkins, GitHub, Python, Boto3, and AWS Systems Manager to demonstrate real-world Cloud and DevOps workflows.
 
-It combines AWS services with Jenkins, GitHub, Python, Boto3, and AWS Systems Manager to demonstrate practical Cloud and DevOps engineering workflows.
+### Core Capabilities
 
-## 2. Technology Stack
+| CLOUD INFRASTRUCTURE | CI/CD AUTOMATION |
+|---|---|
+| Custom VPC and Subnets | GitHub Integration |
+| EC2 and Apache Hosting | Jenkins Deployment |
+| Application Load Balancer | AWS CodeBuild |
+| Auto Scaling Configuration | AWS Systems Manager |
+
+| DATABASE & STORAGE | MONITORING & AUTOMATION |
+|---|---|
+| Amazon RDS MySQL | Amazon CloudWatch |
+| Amazon S3 | Amazon SNS |
+| AWS CloudFormation | AWS Lambda |
+| Database Connectivity | Amazon EventBridge |
+
+---
+
+## TECHNOLOGY STACK
+
+<div align="center">
+
+![AWS](https://img.shields.io/badge/AWS-FF9900?style=flat-square&logo=amazonaws&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
+![Apache](https://img.shields.io/badge/Apache-D22128?style=flat-square&logo=apache&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![CloudFormation](https://img.shields.io/badge/CloudFormation-FF4F8B?style=flat-square&logo=amazonaws&logoColor=white)
+
+</div>
 
 | Category | Technologies |
 |---|---|
 | Cloud Platform | Amazon Web Services |
-| Operating System | Amazon Linux 2023 |
-| Web Server | Apache HTTP Server |
-| Networking | VPC, Subnets, Route Tables, Internet Gateway |
-| Compute | Amazon EC2, Auto Scaling |
+| Networking | VPC, Subnets, Internet Gateway, Route Tables |
+| Compute | EC2, Auto Scaling |
+| Web Hosting | Apache HTTP Server |
 | Load Balancing | Application Load Balancer |
 | Database | Amazon RDS MySQL |
 | Storage | Amazon S3 |
 | Infrastructure as Code | AWS CloudFormation |
-| CI/CD | Jenkins, AWS CodePipeline, AWS CodeBuild |
-| Deployment | AWS Systems Manager (SSM) |
-| Automation | AWS Lambda, Amazon EventBridge, Python, Boto3 |
-| Monitoring | Amazon CloudWatch, Amazon SNS |
-| Security | AWS IAM, Security Groups |
-| Source Control | GitHub |
+| CI/CD | Jenkins, CodePipeline, CodeBuild |
+| Deployment | AWS Systems Manager |
+| Automation | Lambda, EventBridge, Python, Boto3 |
+| Monitoring | CloudWatch, SNS |
+| Version Control | GitHub |
+| Security | IAM, Security Groups |
 
-## 3. AWS Infrastructure
+---
 
-**AWS Region:** Asia Pacific (Mumbai) – `ap-south-1`
+## ARCHITECTURE
+
+**AWS Region:** `ap-south-1` – Mumbai
 
 **VPC CIDR:** `10.20.0.0/16`
 
-The project uses a custom VPC with public and private subnet separation.
+The infrastructure uses a custom VPC with public and private subnet separation.
 
-| AWS Resource | Implementation |
+### Architecture Workflow
+
+```mermaid
+flowchart TD
+    A[Internet] --> B[Application Load Balancer]
+    B --> C[Target Group]
+    C --> D[EC2 Instance]
+    D --> E[Apache Web Server]
+    D --> F[Amazon RDS MySQL]
+
+    G[GitHub] --> H[Jenkins]
+    H --> I[AWS Systems Manager]
+    I --> D
+
+    G --> J[AWS CodePipeline]
+    J --> K[AWS CodeBuild]
+
+    L[Amazon EventBridge] --> M[AWS Lambda]
+    M --> N[EC2 Status Check]
+    N --> O[CloudWatch Logs]
+
+    P[CloudWatch Alarm] --> Q[Amazon SNS]
+
+    R[AWS CloudFormation] --> S[Amazon S3]
+```
+
+### Network Infrastructure
+
+| Resource | Configuration |
 |---|---|
-| Amazon VPC | Created |
-| Public Subnets | 2 Created |
-| Private Subnets | 2 Created |
+| VPC | `prod-cloud-platform-vpc` |
+| CIDR | `10.20.0.0/16` |
+| Public Subnets | 2 |
+| Private Subnets | 2 |
 | Internet Gateway | Configured |
 | Route Tables | Configured |
 | Security Groups | Configured |
-| Amazon EC2 | Running |
-| Apache Web Server | Active |
-| Application Load Balancer | Active |
-| Target Group | Healthy |
-| Auto Scaling Group | Configured |
-| Amazon RDS MySQL | Available |
-| Amazon S3 | Created |
-| AWS CloudFormation | S3 stack deployed |
+| Region | Mumbai |
 
-### Infrastructure Details
+---
 
-- EC2 instance type: `t3.micro`
-- Operating system: Amazon Linux 2023
-- Web server: Apache HTTP Server
-- RDS engine: MySQL Community
-- RDS instance class: `db.t4g.micro`
-- Database port: `3306`
+## IMPLEMENTATION
 
-## 4. Web Hosting and Load Balancing
+### 01 — CLOUD NETWORKING
 
-The web dashboard is hosted on an Amazon EC2 instance running Apache HTTP Server.
+<badge>NETWORKING</badge>
 
-An Application Load Balancer distributes incoming HTTP requests to the registered EC2 target.
+- Created a custom AWS VPC.
+- Configured two public and two private subnets.
+- Configured Internet Gateway and route tables.
+- Implemented security groups for web, application, and database tiers.
 
-**Verified components:**
-- EC2 instance running successfully.
-- Apache HTTP Server active.
-- Application Load Balancer active.
-- Target Group health check successful.
-- Auto Scaling Group configured.
+### 02 — COMPUTE & WEB HOSTING
 
-## 5. Database Integration – Amazon RDS
+<badge color="success">IMPLEMENTED</badge>
 
-An Amazon RDS MySQL database was created in the AWS environment.
+- Launched Amazon EC2 instance.
+- Configured Amazon Linux 2023.
+- Installed and configured Apache HTTP Server.
+- Hosted the CloudOps dashboard.
+- Verified web server availability.
 
-**Database configuration:**
-- Database identifier: `cloudops-mysql-db`
-- Engine: MySQL Community
-- Instance class: `db.t4g.micro`
-- Port: `3306`
-- Public accessibility: Disabled
+### 03 — LOAD BALANCING & SCALING
 
-**Database verification:**
-- EC2-to-RDS network connectivity tested successfully.
-- MySQL authentication completed.
-- Database `cloudops_app` created.
-- Table `project_status` created.
-- Test record inserted and retrieved successfully.
+<badge color="success">VERIFIED</badge>
 
-The database is not publicly accessible. Access is restricted through security group configuration.
+- Created Application Load Balancer.
+- Configured Target Group.
+- Verified healthy target status.
+- Configured Auto Scaling Group.
 
-## 6. CI/CD Automation
+### 04 — DATABASE INTEGRATION
 
-### Jenkins Deployment
+<badge color="success">TESTED</badge>
 
-**Deployment workflow:**
+- Created Amazon RDS MySQL database.
+- Configured database security group.
+- Verified EC2-to-RDS connectivity.
+- Created `cloudops_app` database.
+- Created `project_status` table.
+- Inserted and retrieved test records successfully.
 
-GitHub → Jenkins → AWS Systems Manager → EC2 → Apache
+### 05 — STORAGE & CLOUDFORMATION
 
-Jenkins retrieves the project source, verifies deployment files, and executes the deployment process through AWS Systems Manager.
+<badge color="success">IMPLEMENTED</badge>
 
-**Deployment result: SUCCESS**
+- Created S3 bucket `cloudops-project-storage-2026`.
+- Created project documentation folder.
+- Deployed S3 storage stack using CloudFormation.
+- Verified stack status: `CREATE_COMPLETE`.
 
-### AWS Native CI/CD
+### 06 — CI/CD & DEPLOYMENT
 
-**Build workflow:**
+<badge color="success">JENKINS DEPLOYMENT SUCCESS</badge>
 
-GitHub → AWS CodePipeline → AWS CodeBuild
+**Jenkins Workflow**
 
-- GitHub source integration configured.
-- CodeBuild completed successfully.
-- CodePipeline Source stage successful.
-- CodePipeline Build stage successful.
-- Latest pipeline execution succeeded.
-- CodePipeline Deploy stage is not configured.
+`GitHub → Jenkins → AWS Systems Manager → EC2`
 
-Jenkins with AWS Systems Manager is used for the verified EC2 deployment.
+- Integrated GitHub with Jenkins.
+- Configured AWS credentials securely.
+- Configured SSM-based deployment.
+- Executed Jenkins deployment successfully.
 
-## 7. Storage and Infrastructure as Code
+**AWS CodePipeline Workflow**
 
-### Amazon S3
+`GitHub → CodePipeline → CodeBuild`
 
-- Bucket: `cloudops-project-storage-2026`
-- Project documentation folder created.
-- README documentation uploaded.
+- Source stage successful.
+- Build stage successful.
+- Latest pipeline execution successful.
+- Deploy stage not configured.
 
-### AWS CloudFormation
+### 07 — MONITORING & ALERTING
 
-- Stack: `cloudops-storage-stack`
-- Stack status: `CREATE_COMPLETE`
-- S3 storage resource provisioned through CloudFormation.
+<badge color="success">CONFIGURED</badge>
 
-Note: CloudFormation has been implemented for the S3 storage stack. The entire AWS infrastructure is not yet provisioned through a single CloudFormation template.
-
-## 8. Monitoring and Alerting
-
-### Amazon CloudWatch
-
+**Amazon CloudWatch**
 - EC2 CPU utilization alarm configured.
-- Alarm threshold: Above 70%.
+- Threshold: Above 70%.
 - Evaluation period: 5 minutes.
-- Alarm name: `cloudops-ec2-cpu-high-alarm`
-- Latest observed alarm state: OK.
+- Latest observed state: OK.
 
-### Amazon SNS
+**Amazon SNS**
+- Created `cloudops-alerts` topic.
+- Confirmed email subscription.
+- Configured alarm notifications.
 
-- SNS topic: `cloudops-alerts`
-- Email subscription confirmed.
-- Configured for CloudWatch alarm notifications.
+**AWS CloudTrail**
+- Reviewed Event History for AWS account activity.
 
-### AWS CloudTrail
+### 08 — AUTOMATED EC2 MONITORING
 
-CloudTrail Event History was reviewed to inspect AWS account activity.
+<badge color="success">AUTOMATION VERIFIED</badge>
 
-## 9. Automated EC2 Monitoring – Lambda and EventBridge
+Implemented scheduled EC2 monitoring using AWS Lambda and Amazon EventBridge.
 
-A scheduled EC2 monitoring automation was implemented using AWS Lambda, Amazon EventBridge, and Python Boto3.
+**Automation Workflow**
 
-**Automation workflow:**
+`EventBridge → Lambda → EC2 → CloudWatch Logs`
 
-Amazon EventBridge → AWS Lambda → Amazon EC2 → Amazon CloudWatch Logs
+**Lambda Function:** `cloudops-automation-function`
 
-### AWS Lambda
+- Python 3.12 runtime.
+- Boto3 integration.
+- Uses EC2 `DescribeInstances` API.
+- Retrieves instance ID, state, private IP, and public IP.
+- IAM permission configured for `ec2:DescribeInstances`.
 
-Function: `cloudops-automation-function`
+**EventBridge Rule:** `cloudops-automation-schedule`
 
-Runtime: Python 3.12
+- Schedule: Every 5 minutes.
+- Status: Enabled.
+- Automatically triggers the Lambda function.
 
-The Lambda function uses Boto3 and the EC2 `DescribeInstances` API to retrieve:
-
-- EC2 Instance ID
-- Instance State
-- Private IP Address
-- Public IP Address
-
-### IAM Permissions
-
-The Lambda execution role has the required `ec2:DescribeInstances` permission and CloudWatch logging permissions.
-
-### Amazon EventBridge
-
-Rule: `cloudops-automation-schedule`
-
-Schedule: Every 5 minutes
-
-Status: Enabled
-
-EventBridge automatically invokes the Lambda function on the configured schedule.
-
-### CloudWatch Logs Verification
-
-The Lambda function was tested successfully.
-
-Automatic scheduled executions were also verified through CloudWatch Logs.
-
-Example monitoring output:
+**Verified Output**
 
 ```json
 {
@@ -220,151 +249,122 @@ Example monitoring output:
 }
 ```
 
-This automation performs read-only EC2 status checks. It does not stop or restart the instance.
+CloudWatch Logs confirmed successful scheduled executions.
 
-## 10. Security Configuration
+The automation performs read-only instance monitoring and does not stop or restart EC2.
 
-- IAM roles and permissions configured.
-- Security Groups control network access.
-- Public and private subnet separation implemented.
-- EC2 management through AWS Systems Manager.
-- RDS database is not publicly accessible.
-- MySQL access restricted through the database security group.
-- Lambda permissions restricted to the required EC2 status-check action.
+---
 
-**Current limitations:**
-- HTTPS is not configured.
-- NAT Gateway is not configured.
-- Full infrastructure CloudFormation automation is not implemented.
+## SECURITY IMPLEMENTATION
 
-## 11. Project Architecture
+- IAM roles and permissions.
+- Security Group-based access control.
+- Public and private subnet separation.
+- AWS Systems Manager for EC2 management.
+- RDS database not publicly accessible.
+- Database access restricted through security groups.
+- Lambda permissions limited to required EC2 status checks.
 
-```mermaid
-flowchart TD
-    A[Internet] --> B[Application Load Balancer]
-    B --> C[Target Group]
-    C --> D[Amazon EC2]
-    D --> E[Apache Web Server]
+---
 
-    subgraph AWS["AWS Cloud - ap-south-1"]
-        subgraph VPC["Custom VPC - 10.20.0.0/16"]
-            subgraph PUB["Public Subnets"]
-                B
-                C
-                D
-            end
-            subgraph PRIV["Private Subnets"]
-                F[Amazon RDS MySQL]
-            end
-        end
+## PROJECT STATUS
 
-        G[Amazon S3]
-        H[AWS CloudFormation]
-        I[Amazon CloudWatch]
-        J[Amazon SNS]
-        K[Amazon EventBridge]
-        L[AWS Lambda]
-    end
-
-    H --> G
-    K --> L
-    L --> D
-    L --> I
-    I --> J
-
-    M[GitHub] --> N[Jenkins]
-    N --> O[AWS Systems Manager]
-    O --> D
-
-    M --> P[AWS CodePipeline]
-    P --> Q[AWS CodeBuild]
-```
-
-## 12. Project Highlights
-
-- Designed and configured custom AWS networking infrastructure.
-- Created public and private subnets.
-- Hosted a web dashboard using EC2 and Apache.
-- Configured Application Load Balancer and Auto Scaling.
-- Created and verified an Amazon RDS MySQL database.
-- Implemented S3 storage and CloudFormation.
-- Integrated Jenkins with GitHub and AWS Systems Manager.
-- Configured AWS CodePipeline and CodeBuild.
-- Implemented CloudWatch monitoring and SNS notifications.
-- Developed scheduled EC2 monitoring using Lambda and EventBridge.
-- Verified automatic Lambda executions through CloudWatch Logs.
-- Configured IAM roles and Security Groups.
-
-## 13. Project Screenshots
-
-Implementation evidence is available in:
-
-`docs/screenshots/`
-
-Screenshots include infrastructure configuration, web dashboard, Jenkins deployment, AWS service verification, and monitoring results.
-
-## 14. Repository Structure
-
-```text
-aws-cloud-devops-automation-platform/
-│
-├── application/
-│   └── src/
-│
-├── ci-cd/
-│
-├── deployment/
-│
-├── docs/
-│   └── screenshots/
-│
-├── infrastructure/
-│   └── cloudformation/
-│
-├── monitoring/
-│
-├── scripts/
-│
-├── Jenkinsfile
-├── buildspec.yml
-├── appspec.yml
-├── dashboard-updated.html
-└── README.md
-```
-
-## 15. Current Project Status
-
-| Component | Status |
+| AWS Component | Status |
 |---|---|
-| AWS Networking | Implemented |
-| EC2 and Apache | Running |
+| VPC & Networking | Implemented |
+| Public & Private Subnets | Implemented |
+| EC2 & Apache | Running |
 | Application Load Balancer | Healthy |
 | Auto Scaling Group | Configured |
-| RDS MySQL | Available and Tested |
+| RDS MySQL | Available & Tested |
 | S3 Storage | Created |
 | CloudFormation S3 Stack | Successful |
 | Jenkins Deployment | Successful |
 | AWS CodeBuild | Successful |
-| CodePipeline Source and Build | Successful |
+| CodePipeline Source & Build | Successful |
 | CloudWatch Alarm | Configured |
 | SNS Notifications | Confirmed |
-| Lambda EC2 Monitoring | Successfully Tested |
-| EventBridge Scheduled Automation | Enabled and Verified |
+| Lambda Monitoring | Tested |
+| EventBridge Automation | Enabled & Verified |
 | CloudWatch Automation Logs | Verified |
 | CodePipeline Deploy Stage | Not Configured |
 | Full Infrastructure CloudFormation | Not Implemented |
 | HTTPS | Not Configured |
 
-## 16. Conclusion
+---
 
-The AWS Cloud & DevOps Automation Platform demonstrates practical implementation of cloud infrastructure, web hosting, database integration, CI/CD deployment, monitoring, and scheduled automation using AWS services.
+## PROJECT HIGHLIGHTS
 
-This project provided hands-on experience with AWS networking, Linux administration, Jenkins deployment, IAM permissions, database connectivity, Python automation, and cloud monitoring.
+- Designed and implemented custom AWS cloud networking.
+- Hosted a web dashboard using EC2 and Apache.
+- Configured load balancing and Auto Scaling.
+- Integrated Amazon RDS MySQL with EC2.
+- Implemented Jenkins-based deployment using AWS Systems Manager.
+- Configured AWS CodePipeline and CodeBuild.
+- Implemented monitoring with CloudWatch and SNS.
+- Developed scheduled EC2 monitoring using Lambda and EventBridge.
+- Verified automated execution through CloudWatch Logs.
+- Applied IAM and Security Group-based access control.
 
 ---
 
-**Project:** AWS Cloud & DevOps Automation Platform
+## REPOSITORY STRUCTURE
 
-**Repository:** https://github.com/shahla-cloud01/aws-cloud-devops-automation-platform
+```text
+aws-cloud-devops-automation-platform/
+│
+├── application/
+├── ci-cd/
+├── deployment/
+├── docs/
+│   └── screenshots/
+├── infrastructure/
+├── monitoring/
+├── scripts/
+│
+├── Jenkinsfile
+├── buildspec.yml
+├── appspec.yml
+└── README.md
+```
 
-**Built to demonstrate practical AWS Cloud and DevOps engineering skills.**
+---
+
+## DOCUMENTATION & EVIDENCE
+
+Implementation screenshots are maintained in:
+
+`docs/screenshots/`
+
+Evidence includes:
+
+- AWS VPC and networking.
+- EC2 and Apache dashboard.
+- Load Balancer and Target Group.
+- RDS database verification.
+- Jenkins deployment success.
+- CodeBuild and CodePipeline.
+- CloudWatch alarms.
+- Lambda execution results.
+- EventBridge scheduled automation.
+- CloudWatch execution logs.
+
+---
+
+## CONCLUSION
+
+The **AWS Cloud & DevOps Automation Platform** demonstrates practical cloud engineering skills through infrastructure deployment, networking, web hosting, database integration, CI/CD workflows, security, monitoring, and scheduled automation.
+
+This project provides hands-on experience with AWS cloud services, Linux administration, Jenkins, Python automation, IAM, and cloud operations.
+
+<div align="center">
+
+### CLOUD ENGINEERING | DEVOPS | AUTOMATION
+
+![AWS](https://img.shields.io/badge/BUILT_WITH-AWS-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
+![DevOps](https://img.shields.io/badge/FOCUS-DEVOPS-6D28D9?style=for-the-badge)
+![Automation](https://img.shields.io/badge/FOCUS-AUTOMATION-0891B2?style=for-the-badge)
+
+**Repository:** [aws-cloud-devops-automation-platform](https://github.com/shahla-cloud01/aws-cloud-devops-automation-platform)
+
+</div>
