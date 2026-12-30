@@ -1,162 +1,76 @@
-
-<section class="section" id="monitoring">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudOps | AI-inspired AWS Operations Center</title>
 <style>
-#monitoring .monitor-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-#monitoring .monitor-badge{padding:7px 12px;border:1px solid #3b2860;border-radius:20px;background:#1c1230;color:#c9a5ff;font-size:10px}
-#monitoring .monitor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:16px 0}
-#monitoring .monitor-card{background:linear-gradient(145deg,#191525,#101019);border:1px solid #342747;border-radius:14px;padding:16px;position:relative;overflow:hidden}
-#monitoring .monitor-card:after{content:"";position:absolute;right:-25px;top:-30px;width:90px;height:90px;background:#9333ea;filter:blur(45px);opacity:.2}
-#monitoring .monitor-label{font-size:10px;color:#aaa7b8;letter-spacing:1px}
-#monitoring .monitor-value{font-size:24px;font-weight:800;margin:12px 0 5px}
-#monitoring .monitor-note{font-size:10px;color:#aaa7b8}
-#monitoring .monitor-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}
-#monitoring .monitor-panel{background:linear-gradient(145deg,#171522,#101019);border:1px solid #342747;border-radius:15px;padding:18px;margin-bottom:14px}
-#monitoring .monitor-panel-title{font-size:13px;font-weight:700;margin-bottom:15px;display:flex;justify-content:space-between;gap:10px}
-#monitoring .monitor-chart{height:190px;position:relative;border-left:1px solid #373345;border-bottom:1px solid #373345;background:repeating-linear-gradient(to bottom,transparent 0 46px,#ffffff0b 47px)}
-#monitoring .monitor-chart svg{width:100%;height:100%}
-#monitoring .monitor-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:10px;color:#aaa7b8}
-#monitoring .legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
-#monitoring .monitor-status{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;background:#1a1725;border:1px solid #30283e;border-radius:10px;margin:8px 0;font-size:11px}
-#monitoring .monitor-status small{display:block;color:#9691a5;margin-top:4px;font-size:9px}
-#monitoring .monitor-state{font-size:10px;color:#48e0a4;white-space:nowrap}
-#monitoring .monitor-state.warn{color:#ffc66d}
-#monitoring .monitor-gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-#monitoring .monitor-gauge{background:#191724;border:1px solid #30283e;border-radius:12px;padding:15px;text-align:center}
-#monitoring .gauge-ring{width:82px;height:82px;border-radius:50%;margin:8px auto 12px;display:grid;place-items:center;background:conic-gradient(#a855f7 0 25%,#30263f 25% 100%);position:relative}
-#monitoring .gauge-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#15131f}
-#monitoring .gauge-ring b{position:relative;font-size:17px}
-#monitoring .gauge-name{font-size:10px;color:#c9c4d5}
-#monitoring .gauge-info{font-size:9px;color:#918b9f;margin-top:5px}
-#monitoring .monitor-alert{padding:14px;border:1px solid #315343;background:linear-gradient(120deg,#12251f,#151722);border-radius:12px;margin-top:12px}
-#monitoring .monitor-alert strong{color:#48e0a4;font-size:12px}
-#monitoring .monitor-alert p{font-size:10px;color:#aaa7b8;line-height:1.6;margin:7px 0 0}
-#monitoring .monitor-foot{font-size:9px;color:#817b90;margin-top:12px;line-height:1.6}
-@media(max-width:950px){#monitoring .monitor-grid{grid-template-columns:repeat(2,1fr)}#monitoring .monitor-layout{grid-template-columns:1fr}}
-@media(max-width:520px){#monitoring .monitor-grid{grid-template-columns:1fr}#monitoring .monitor-gauges{grid-template-columns:1fr}}
+:root{--bg:#07070c;--panel:#111119;--panel2:#171722;--line:#292638;--purple:#a855f7;--violet:#7c3aed;--cyan:#55d8ff;--green:#48e0a4;--amber:#ffc66d;--red:#ff718b;--text:#f5f3fb;--muted:#9996aa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 52% 18%,#28134a 0,transparent 30%),radial-gradient(ellipse at 90% 55%,#101b35 0,transparent 32%),var(--bg);color:var(--text);font:14px Inter,Segoe UI,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.shell{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:224px;padding:25px 16px;background:rgba(10,10,17,.94);border-right:1px solid var(--line);z-index:5;backdrop-filter:blur(18px)}.brand{font-size:23px;font-weight:800;letter-spacing:-.8px;margin:2px 10px 34px}.brand b{color:var(--purple)}.navlabel{font-size:10px;letter-spacing:1.7px;color:#716d80;margin:25px 10px 10px}.nav a{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:10px;color:#aaa7b8;margin:3px 0;font-size:13px}.nav a:hover,.nav a.active{background:#211832;color:#fff}.nav a.active{box-shadow:inset 2px 0 var(--purple)}.ico{width:18px;text-align:center;color:#c084fc}.sidefoot{position:absolute;bottom:20px;left:20px;right:20px;color:#777386;font-size:11px;line-height:1.6}
+main{margin-left:224px;padding:0 34px 50px;max-width:1600px}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07)}.crumb{color:#aaa7b8;font-size:12px}.crumb strong{color:#fff}.topright{display:flex;align-items:center;gap:15px;color:#aaa7b8;font-size:12px}.livepill{border:1px solid #245b4a;color:var(--green);background:#10241e;padding:7px 11px;border-radius:20px;font-size:11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);margin-right:6px}
+.heading{display:flex;justify-content:space-between;align-items:end;margin:27px 0 16px}.eyebrow{font-size:10px;letter-spacing:2px;color:#b78cff;font-weight:700}.heading h1{font-size:27px;margin:8px 0 5px;letter-spacing:-.8px}.sub{color:var(--muted);font-size:12px}.region{font-size:11px;color:#aaa7b8;border:1px solid var(--line);padding:9px 12px;border-radius:9px;background:#101019}
+.hero{position:relative;display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:16px;min-height:300px;padding:20px;border:1px solid #302344;border-radius:18px;background:linear-gradient(115deg,rgba(22,17,34,.96),rgba(11,13,24,.94));overflow:hidden;box-shadow:0 22px 70px #0008,inset 0 1px #ffffff0c}.hero:after{content:"";position:absolute;left:15%;right:15%;bottom:-70px;height:120px;background:#8b35ff;filter:blur(75px);opacity:.25;pointer-events:none}.cluster{z-index:1;display:flex;flex-direction:column;gap:12px}.minihead{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700}.status{font-size:10px;padding:4px 8px;border-radius:20px;background:#102a23;color:var(--green);border:1px solid #245541}.status.warn{background:#302313;color:var(--amber);border-color:#62451c}.clusterbox{background:linear-gradient(145deg,#1b1a28,#11121c);border:1px solid #343044;border-radius:12px;padding:13px;box-shadow:0 10px 24px #0005}.muted{color:var(--muted);font-size:10px}.metricline{display:flex;justify-content:space-between;margin-top:11px;font-size:11px}.bar{height:5px;background:#292838;border-radius:8px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#4e8cff,#bd67ff)}.orbwrap{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:1;min-height:255px}.orb{width:205px;height:205px;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 30%,#e8d5ff 0 1%,#a855f7 5%,#5b21b6 27%,#17112e 58%,#090a14 72%);box-shadow:0 0 30px #a855f7aa,0 0 75px #6d28d977,inset -22px -20px 35px #03030b,inset 12px 10px 30px #e6c8ff66;overflow:hidden;animation:float 7s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:10px;border-radius:50%;border:1px solid #d8b4fe88;transform:rotate(-24deg) scaleX(.42);box-shadow:0 0 18px #c084fc}.orb:after{transform:rotate(58deg) scaleX(.7);border-color:#67e8f988}.orbgrid{position:absolute;inset:0;border-radius:50%;background-image:radial-gradient(#e9d5ff 1px,transparent 1.7px);background-size:9px 9px;opacity:.45;mask-image:radial-gradient(circle,#000 35%,transparent 72%)}.orbcaption{margin-top:15px;font-size:12px;font-weight:700}.orbsub{font-size:10px;color:#aaa7b8;margin-top:5px}@keyframes float{50%{transform:translateY(-7px)}}
+.sla{z-index:1;background:linear-gradient(145deg,#171621,#0e0e17);border:1px solid #343044;border-radius:13px;padding:16px;align-self:center}.gauge{height:95px;position:relative;margin:15px auto 7px;width:170px;overflow:hidden}.gauge:before{content:"";position:absolute;width:150px;height:150px;border-radius:50%;border:15px solid #292536;border-bottom-color:transparent;border-left-color:#a855f7;border-top-color:#f59e0b;border-right-color:#a3e635;transform:rotate(-45deg);left:10px;top:10px}.gaugecenter{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:22px;font-weight:800}.gaugecenter small{font-size:9px;color:var(--muted);display:block;font-weight:400}.slaline{display:flex;justify-content:space-between;color:#aaa7b8;font-size:10px;margin-top:10px}.slaline b{color:#f2eefb}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:17px 0}.card{background:linear-gradient(145deg,#171722,#101018);border:1px solid #29283a;border-radius:13px;padding:15px;box-shadow:0 12px 30px #0004,inset 0 1px #ffffff08;position:relative;overflow:hidden}.card:before{content:"";position:absolute;right:-25px;top:-35px;width:90px;height:90px;border-radius:50%;background:#9333ea;filter:blur(48px);opacity:.18}.cardtop{display:flex;justify-content:space-between;color:#aaa7b8;font-size:11px}.cardicon{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:#251b3a;color:#c084fc;font-size:15px}.big{font-size:25px;font-weight:750;margin:13px 0 3px;letter-spacing:-.8px}.trend{font-size:10px;color:var(--green)}.spark{height:28px;margin-top:10px;display:flex;align-items:end;gap:3px}.spark i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(#b76aff,#5123a0);opacity:.85}
+.section{margin-top:25px}.secthead{display:flex;justify-content:space-between;align-items:end;margin-bottom:12px}.secthead h2{font-size:16px;margin:5px 0}.secthead span{color:var(--muted);font-size:10px}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel{background:linear-gradient(145deg,#151520,#101018);border:1px solid #29283a;border-radius:14px;padding:17px;box-shadow:0 12px 30px #0004}.paneltitle{font-size:12px;font-weight:700;margin-bottom:15px}.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;align-items:center}.stage{position:relative;text-align:center;padding:13px 5px 10px;border:1px solid #3b2b50;background:#1b1627;border-radius:10px}.stage:not(:last-child):after{content:"›";position:absolute;right:-10px;top:25px;color:#c084fc;font-size:20px;z-index:2}.stageicon{font-size:19px;color:#d8b4fe}.stage b{display:block;font-size:10px;margin:7px 0 4px}.stage small{font-size:9px;color:var(--green)}.buildmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tag{border:1px solid #343044;background:#191824;border-radius:7px;padding:7px 9px;color:#b9b4c7;font-size:10px}.tag strong{color:#fff}.history{width:100%;border-collapse:collapse;font-size:11px}.history th{text-align:left;color:#817d91;font-weight:500;padding:9px 7px;border-bottom:1px solid #2a2838}.history td{padding:12px 7px;border-bottom:1px solid #242331;color:#d8d5e2}.ok{color:var(--green)!important}.chart{height:155px;position:relative;border-bottom:1px solid #373345;border-left:1px solid #373345;background:repeating-linear-gradient(to bottom,transparent 0 37px,#ffffff0a 38px)}.chart svg{width:100%;height:100%}.healthlist{display:grid;grid-template-columns:1fr 1fr;gap:10px}.healthitem{display:flex;align-items:center;justify-content:space-between;background:#191824;border:1px solid #2b2939;border-radius:9px;padding:11px;font-size:11px}.healthitem span:last-child{color:var(--green);font-size:10px}.healthitem .pending{color:var(--amber)!important}.architecture{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:18px;background:#11111a;border:1px solid #29283a;border-radius:12px}.node{padding:12px 13px;background:linear-gradient(145deg,#211a32,#12121d);border:1px solid #594078;border-radius:9px;text-align:center;font-size:10px;box-shadow:0 6px 15px #0006}.arrow{color:#c084fc;font-size:18px}.foot{text-align:center;color:#686579;font-size:10px;padding:30px 0 10px}
+@media(max-width:1050px){.sidebar{width:190px}main{margin-left:190px;padding:0 20px}.hero{grid-template-columns:1fr 1fr}.orbwrap{order:3;grid-column:1/-1;min-height:230px}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.sidebar{position:relative;width:auto;height:auto;padding:12px;display:flex;align-items:center;overflow:auto}.brand{margin:0 14px 0 0;font-size:19px;white-space:nowrap}.nav{display:flex;gap:3px}.navlabel,.sidefoot{display:none}.nav a{white-space:nowrap;padding:9px}.nav a span:last-child{display:none}main{margin:0;padding:0 13px 30px}.topbar{height:55px}.heading{align-items:start;gap:10px;flex-direction:column}.heading h1{font-size:23px}.hero{grid-template-columns:1fr;padding:13px}.orbwrap{grid-column:auto;order:0}.orb{width:170px;height:170px}.cards{grid-template-columns:repeat(2,1fr);gap:8px}.card{padding:12px}.big{font-size:21px}.grid2{grid-template-columns:1fr}.pipeline{grid-template-columns:1fr}.stage:not(:last-child):after{content:"↓";right:50%;top:auto;bottom:-17px}.healthlist{grid-template-columns:1fr}.region{display:none}}
 </style>
-
-<div class="secthead">
-  <div>
-    <div class="eyebrow">AI-INSPIRED OBSERVABILITY</div>
-    <h2>Monitoring Command Center</h2>
-    <span>Infrastructure performance · alerts · operational health</span>
-  </div>
-  <div class="monitor-badge">● MONITORING OVERVIEW</div>
-</div>
-
-<div class="monitor-grid">
-  <div class="monitor-card">
-    <div class="monitor-label">CPU UTILIZATION</div>
-    <div class="monitor-value">-- <span style="font-size:12px;color:#a855f7">%</span></div>
-    <div class="monitor-note">CloudWatch metric not connected</div>
-  </div>
-  <div class="monitor-card">
-    <div class="monitor-label">MEMORY USAGE</div>
-    <div class="monitor-value">-- <span style="font-size:12px;color:#55d8ff">%</span></div>
-    <div class="monitor-note">Memory agent not configured</div>
-  </div>
-  <div class="monitor-card">
-    <div class="monitor-label">DISK UTILIZATION</div>
-    <div class="monitor-value">-- <span style="font-size:12px;color:#c084fc">%</span></div>
-    <div class="monitor-note">Disk telemetry not connected</div>
-  </div>
-  <div class="monitor-card">
-    <div class="monitor-label">NETWORK TRAFFIC</div>
-    <div class="monitor-value">-- <span style="font-size:12px;color:#48e0a4">MB/s</span></div>
-    <div class="monitor-note">Live network metrics unavailable</div>
-  </div>
-</div>
-
-<div class="monitor-layout">
-  <div>
-    <div class="monitor-panel">
-      <div class="monitor-panel-title">
-        <span>Infrastructure Performance Analytics</span>
-        <span style="font-size:9px;color:#b78cff">VISUAL PREVIEW</span>
-      </div>
-      <div class="monitor-chart">
-        <svg viewBox="0 0 650 190" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="monPurple" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#a855f7" stop-opacity=".35"/>
-              <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
-            </linearGradient>
-            <linearGradient id="monCyan" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#55d8ff" stop-opacity=".2"/>
-              <stop offset="1" stop-color="#55d8ff" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <path d="M0 125 C50 105 75 135 120 95 S190 120 235 75 S300 100 350 65 S410 100 460 55 S540 75 650 35 L650 190 L0 190Z" fill="url(#monPurple)"/>
-          <path d="M0 125 C50 105 75 135 120 95 S190 120 235 75 S300 100 350 65 S410 100 460 55 S540 75 650 35" fill="none" stroke="#b879ff" stroke-width="2.5"/>
-          <path d="M0 145 C65 130 90 150 140 125 S220 140 270 110 S350 130 410 100 S490 125 550 95 S610 110 650 85 L650 190 L0 190Z" fill="url(#monCyan)"/>
-          <path d="M0 145 C65 130 90 150 140 125 S220 140 270 110 S350 130 410 100 S490 125 550 95 S610 110 650 85" fill="none" stroke="#55d8ff" stroke-width="2"/>
-        </svg>
-      </div>
-      <div class="monitor-legend">
-        <span><i class="legend-dot" style="background:#b879ff"></i>CPU trend preview</span>
-        <span><i class="legend-dot" style="background:#55d8ff"></i>Network trend preview</span>
-      </div>
-      <div class="monitor-foot">Illustrative visualization only. Historical metric data is not connected to this dashboard.</div>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand">◈ <b>Cloud</b>Ops</div>
+  <div class="navlabel">WORKSPACE</div>
+  <nav class="nav">
+    <a class="active" href="#overview"><span class="ico">◫</span><span>Overview</span></a>
+    <a href="#infrastructure"><span class="ico">◈</span><span>Infrastructure</span></a>
+    <a href="#pipeline"><span class="ico">⇄</span><span>CI/CD Pipeline</span></a>
+    <a href="#monitoring"><span class="ico">⌁</span><span>Monitoring</span></a>
+    <a href="#history"><span class="ico">◷</span><span>Deployment History</span></a>
+    <a href="#security"><span class="ico">⬡</span><span>Security</span></a>
+    <a href="#architecture"><span class="ico">⌘</span><span>Architecture</span></a>
+  </nav>
+  <div class="navlabel">PROJECT</div>
+  <nav class="nav"><a href="https://github.com/shahla-cloud01/aws-cloud-devops-automation-platform" target="_blank"><span class="ico">⌂</span><span>GitHub Repository</span></a></nav>
+  <div class="sidefoot">AWS CLOUD & DEVOPS<br>PORTFOLIO ENVIRONMENT<br><span style="color:#a855f7">ap-south-1 · Mumbai</span></div>
+</aside>
+<main id="overview">
+  <header class="topbar"><div class="crumb">CloudOps / <strong>Operations Overview</strong></div><div class="topright"><span class="livepill"><i class="dot"></i>PROJECT STATUS: OPERATIONAL</span><span>INDIA · ap-south-1</span></div></header>
+  <div class="heading"><div><div class="eyebrow">AWS CLOUD PROJECT&nbsp; / &nbsp;PORTFOLIO MODE</div><h1>Cloud Operations Center</h1><div class="sub">Infrastructure visibility, deployment automation and operational health at a glance.</div></div><div class="region">◉ &nbsp; AWS Mumbai Region</div></div>
+  <section class="hero">
+    <div class="cluster">
+      <div class="minihead">Production Web Tier <span class="status">HEALTHY</span></div>
+      <div class="clusterbox"><div class="muted">COMPUTE INSTANCE</div><div class="metricline"><b>EC2 · t3.micro</b><span class="status">Running</span></div><div class="metricline"><span>Amazon Linux 2023</span><span>ap-south-1a</span></div><div class="metricline"><span>Apache HTTP</span><b class="ok">Online</b></div></div>
+      <div class="clusterbox"><div class="minihead">Network Layer <span class="status">ACTIVE</span></div><div class="metricline"><span>Application Load Balancer</span><b>Active</b></div><div class="metricline"><span>Target Group</span><b class="ok">Healthy</b></div><div class="metricline"><span>VPC / Subnets</span><b>1 / 4</b></div></div>
     </div>
-
-    <div class="monitor-panel">
-      <div class="monitor-panel-title">Resource Utilization Sensors <span style="color:#a855f7;font-size:9px">TELEMETRY STATUS</span></div>
-      <div class="monitor-gauges">
-        <div class="monitor-gauge">
-          <div class="gauge-ring"><b>--</b></div>
-          <div class="gauge-name">CPU LOAD</div>
-          <div class="gauge-info">Awaiting metric data</div>
-        </div>
-        <div class="monitor-gauge">
-          <div class="gauge-ring" style="background:conic-gradient(#55d8ff 0 25%,#30263f 25% 100%)"><b>--</b></div>
-          <div class="gauge-name">MEMORY</div>
-          <div class="gauge-info">Agent not configured</div>
-        </div>
-        <div class="monitor-gauge">
-          <div class="gauge-ring" style="background:conic-gradient(#48e0a4 0 25%,#30263f 25% 100%)"><b>--</b></div>
-          <div class="gauge-name">DISK LOAD</div>
-          <div class="gauge-info">Awaiting metric data</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div>
-    <div class="monitor-panel">
-      <div class="monitor-panel-title">CloudWatch Alarm Center <span style="color:#48e0a4;font-size:9px">● CONFIGURED</span></div>
-      <div class="monitor-status">
-        <div>EC2 CPU High Alarm<small>Threshold: above 70% for 5 minutes</small></div>
-        <span class="monitor-state">● OK</span>
-      </div>
-      <div class="monitor-status">
-        <div>SNS Notification Topic<small>cloudops-alerts · email confirmed</small></div>
-        <span class="monitor-state">● READY</span>
-      </div>
-      <div class="monitor-alert">
-        <strong>Alarm State: OK</strong>
-        <p>The configured EC2 CPU alarm is currently in the OK state. This page does not retrieve live alarm updates.</p>
-      </div>
-    </div>
-
-    <div class="monitor-panel">
-      <div class="monitor-panel-title">Automation & Event Monitoring</div>
-      <div class="monitor-status">
-        <div>CloudTrail<small>Event History available</small></div>
-        <span class="monitor-state">● CHECKED</span>
-      </div>
-      <div class="monitor-status">
-        <div>Lambda Automation<small>cloudops-automation-function</small></div>
-        <span class="monitor-state">● TESTED</span>
-      </div>
-      <div class="monitor-status">
-        <div>EventBridge Schedule<small>cloudops-automation-schedule</small></div>
-        <span class="monitor-state warn">● DISABLED</span>
-      </div>
-      <div class="monitor-status">
-        <div>EC2 Web Server<small>Amazon Linux · Apache HTTP</small></div>
-        <span class="monitor-state">● RUNNING</span>
-      </div>
-    </div>
-  </div>
-</div>
-</section>
+    <div class="orbwrap"><div class="orb"><div class="orbgrid"></div></div><div class="orbcaption">CLOUDOPS · AWS INFRASTRUCTURE</div><div class="orbsub">Centralized cloud environment overview · Mumbai region</div></div>
+    <div class="sla"><div class="minihead">Deployment Reliability <span class="status">SUCCESS</span></div><div class="gauge"><div class="gaugecenter">2 / 2<small>latest recorded builds successful</small></div></div><div class="slaline"><span>Latest build</span><b>#15</b></div><div class="slaline"><span>Trigger</span><b>SCM automatic</b></div><div class="slaline"><span>Deploy method</span><b>AWS SSM</b></div></div>
+  </section>
+  <section class="cards" id="infrastructure">
+    <div class="card"><div class="cardtop"><span>EC2 INSTANCES</span><span class="cardicon">▣</span></div><div class="big">01</div><div class="trend">● Running · Apache online</div><div class="spark"><i style="height:28%"></i><i style="height:45%"></i><i style="height:38%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:78%"></i><i style="height:64%"></i><i style="height:88%"></i><i style="height:72%"></i><i style="height:95%"></i></div></div>
+    <div class="card"><div class="cardtop"><span>VPC NETWORK</span><span class="cardicon">⌘</span></div><div class="big">01</div><div class="trend">10.20.0.0/16 · 4 subnets</div><div class="spark"><i style="height:55%"></i><i style="height:68%"></i><i style="height:48%"></i><i style="height:80%"></i><i style="height:65%"></i><i style="height:74%"></i><i style="height:90%"></i><i style="height:70%"></i><i style="height:82%"></i><i style="height:95%"></i></div></div>
+    <div class="card"><div class="cardtop"><span>RDS DATABASE</span><span class="cardicon">◉</span></div><div class="big">Available</div><div class="trend">● Connection verified</div><div class="muted" style="margin-top:14px">MySQL · db.t4g.micro · cloudops_app</div></div>
+    <div class="card"><div class="cardtop"><span>JENKINS PIPELINE</span><span class="cardicon">⇄</span></div><div class="big">#15</div><div class="trend">● Latest deployment successful</div><div class="muted" style="margin-top:14px">SCM trigger · AWS Systems Manager</div></div>
+  </section>
+  <section class="section" id="pipeline"><div class="secthead"><div><div class="eyebrow">AUTOMATION WORKFLOW</div><h2>CI/CD Pipeline & Live Deployment</h2></div><span>Latest verified run · 30 Dec 2026</span></div>
+    <div class="panel"><div class="paneltitle">GitHub → Jenkins → Verification → AWS SSM → EC2</div><div class="pipeline">
+      <div class="stage"><div class="stageicon">⌘</div><b>GitHub</b><small>✓ SCM detected</small></div>
+      <div class="stage"><div class="stageicon">♧</div><b>Jenkins</b><small>✓ Build #15</small></div>
+      <div class="stage"><div class="stageicon">◉</div><b>Verification</b><small>✓ File found</small></div>
+      <div class="stage"><div class="stageicon">⇄</div><b>AWS SSM</b><small>✓ Command success</small></div>
+      <div class="stage"><div class="stageicon">▣</div><b>EC2 Deploy</b><small>✓ Deployment success</small></div>
+    </div><div class="buildmeta"><div class="tag">BUILD <strong>#15</strong></div><div class="tag">COMMIT <strong>74323d6</strong></div><div class="tag">TRIGGER <strong>Automatic SCM change</strong></div><div class="tag">SSM COMMAND <strong>215eaf5b…</strong></div><div class="tag">RESULT <strong style="color:var(--green)">SUCCESS</strong></div></div></div>
+  </section>
+  <section class="section" id="monitoring"><div class="secthead"><div><div class="eyebrow">OBSERVABILITY</div><h2>Monitoring & Infrastructure Health</h2></div><span>Configured service states · not live telemetry</span></div>
+    <div class="grid2"><div class="panel"><div class="paneltitle">CloudWatch Monitoring Configuration</div><div class="chart"><svg viewBox="0 0 600 150" preserveAspectRatio="none"><defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a855f7" stop-opacity=".38"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></linearGradient></defs><path d="M0 115 C40 108 55 120 90 95 S150 104 185 78 S240 90 280 70 S330 92 370 62 S430 82 470 45 S540 65 600 30 L600 150 L0 150Z" fill="url(#fill)"/><path d="M0 115 C40 108 55 120 90 95 S150 104 185 78 S240 90 280 70 S330 92 370 62 S430 82 470 45 S540 65 600 30" fill="none" stroke="#b879ff" stroke-width="2"/></svg></div><div class="muted" style="margin-top:10px">Decorative visual only. Live CPU / memory / network metrics are not connected to this page.</div><div class="buildmeta"><div class="tag">CPU ALARM <strong>Above 70% · 5 min</strong></div><div class="tag">ALARM STATE <strong class="ok">OK</strong></div><div class="tag">SNS <strong>cloudops-alerts</strong></div></div></div>
+    <div class="panel"><div class="paneltitle">Resource Health Matrix</div><div class="healthlist"><div class="healthitem"><span>EC2 Web Server</span><span>● Running</span></div><div class="healthitem"><span>Apache HTTP</span><span>● Online</span></div><div class="healthitem"><span>Application LB</span><span>● Active</span></div><div class="healthitem"><span>Target Group</span><span>● Healthy</span></div><div class="healthitem"><span>RDS MySQL</span><span>● Available</span></div><div class="healthitem"><span>S3 Storage</span><span>● Created</span></div><div class="healthitem"><span>Lambda</span><span>● Tested</span></div><div class="healthitem"><span>EventBridge</span><span class="pending">● Disabled</span></div></div></div></div>
+  </section>
+  <section class="section" id="history"><div class="secthead"><div><div class="eyebrow">RELEASE MANAGEMENT</div><h2>Deployment History</h2></div><span>Jenkins build records</span></div><div class="panel"><table class="history"><thead><tr><th>BUILD</th><th>TRIGGER</th><th>COMMIT / CHANGE</th><th>DEPLOYMENT</th><th>STATUS</th></tr></thead><tbody><tr><td><b>#15</b></td><td>Automatic SCM</td><td>74323d6 · Revamp dashboard layout and styling</td><td>AWS SSM → EC2</td><td class="ok">● SUCCESS</td></tr><tr><td><b>#14</b></td><td>SCM change</td><td>8b35733 · Dashboard update</td><td>AWS SSM → EC2</td><td class="ok">● SUCCESS</td></tr></tbody></table></div></section>
+  <section class="section" id="security"><div class="secthead"><div><div class="eyebrow">PROTECTION & ACCESS</div><h2>Security Overview</h2></div></div><div class="panel"><div class="healthlist"><div class="healthitem"><span>IAM EC2 Instance Role</span><span>Configured</span></div><div class="healthitem"><span>Security Groups</span><span>Configured</span></div><div class="healthitem"><span>Session Manager</span><span>Used for deployment</span></div><div class="healthitem"><span>RDS Public Access</span><span>Disabled</span></div><div class="healthitem"><span>HTTPS</span><span class="pending">Not configured</span></div><div class="healthitem"><span>EventBridge Schedule</span><span class="pending">Disabled</span></div></div></div></section>
+  <section class="section" id="architecture"><div class="secthead"><div><div class="eyebrow">CLOUD TOPOLOGY</div><h2>Project Architecture</h2></div></div><div class="panel"><div class="architecture"><div class="node">Internet</div><span class="arrow">→</span><div class="node">Application Load Balancer</div><span class="arrow">→</span><div class="node">Target Group</div><span class="arrow">→</span><div class="node">EC2 · Apache</div><span class="arrow">↔</span><div class="node">RDS MySQL</div></div><p class="muted" style="line-height:1.7;margin:14px 2px 0">Custom VPC prod-cloud-platform-vpc · 10.20.0.0/16 · 2 public subnets · 2 private subnets · Internet Gateway attached · NAT Gateway not configured. RDS is not publicly accessible.</p></div></section>
+  <section class="section"><div class="secthead"><div><div class="eyebrow">PROJECT RESOURCES</div><h2>Storage & Documentation</h2></div></div><div class="panel"><div class="healthlist"><div class="healthitem"><span>S3 Bucket</span><b>cloudops-project-storage-2026</b></div><div class="healthitem"><span>CloudFormation</span><b>cloudops-storage-stack · CREATE_COMPLETE</b></div><div class="healthitem"><span>CodeBuild</span><b>Build stages succeeded</b></div><div class="healthitem"><span>AWS CodePipeline Deploy</span><span class="pending">Blocked by account subscription</span></div></div><p style="margin:16px 0 0"><a style="color:#c084fc" href="https://github.com/shahla-cloud01/aws-cloud-devops-automation-platform" target="_blank">↗ View GitHub Project Repository</a></p></div></section>
+  <footer class="foot">CLOUDOPS · AWS CLOUD & DEVOPS AUTOMATION PLATFORM · PORTFOLIO PROJECT</footer>
+</main></div>
+</body></html>
